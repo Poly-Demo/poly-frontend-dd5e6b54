@@ -15,4 +15,14 @@ describe('Navbar', () => {
       'Free shipping on all orders over $50! Shop now and save.'
     );
   });
+
+  it('renders the default title when no provider supplies one', () => {
+    render(
+      <MemoryRouter>
+        <Navbar />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('navbar-title').textContent).toBe('PolyShopping');
+  });
 });
